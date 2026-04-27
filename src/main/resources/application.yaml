@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: warehouse-cdnsg
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # ĐƯA BLOCK MAIL VÀO ĐÂY, THỤT LỀ NGANG VỚI datasource, jpa...
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME}
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: ${SPRING_MAIL_AUTH:true}
+          starttls:
+            required: true
+            enable: ${SPRING_MAIL_STARTTLS_ENABLE:true}
+          ssl.trust: ${SPRING_MAIL_HOST:smtp.gmail.com}
+  
+server:
+  port: 8080
+
+app:
+  cors:
+    origin: ${APP_CORS_ORIGIN:http://localhost:5173}
+  extinguisher:
+    warning-days: 15
+
+cloudinary:
+  cloud_name: ${CLOUDINARY_NAME}
+  api_key: ${CLOUDINARY_KEY}
+  api_secret: ${CLOUDINARY_SECRET}
